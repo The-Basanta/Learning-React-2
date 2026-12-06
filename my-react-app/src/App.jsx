@@ -6,6 +6,7 @@ function App() {
     
     <div>
       <h1>Finding the greatest array number.</h1>
+      <h2>Array: [{number.join(', ')}]</h2>
       <p>The greatest number is: {greatestnum}</p>      
     </div>
   )
