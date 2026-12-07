@@ -3,11 +3,11 @@ import { useState } from 'react';
 function App() {
   const [num1, setNum1] = useState("");
   const [num2, setNum2] = useState("");
+  const [result, setResult] = useState();
 
-function mulNum(a,b) {
-  return a * b;
-}
-  const result = mulNum(num1, num2);
+  function mulNum(a, b) {
+    return a * b;
+  }
 
   return (
     <div className="App">
@@ -23,9 +23,11 @@ function mulNum(a,b) {
         value={num2}
         onChange={(e) => setNum2(Number(e.target.value))}
       />
-      <button onClick={() => setNum1(mulNum(num1, num2))}>
-        Calculate Product
-      </button>
+    <div>
+      <input type="number" value={result} readOnly />
+      <button onClick={() => {setNum1(""); setNum2(""); setResult(undefined);}}>Clear</button>
+      <button onClick={() => setResult(mulNum(num1, num2))}>Calculate</button>
+    </div>
     </div>
   );
 }
